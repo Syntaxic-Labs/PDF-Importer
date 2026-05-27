@@ -1,0 +1,15 @@
+{
+    "name": "syntaxic/pdf-importer",
+    "description": "PDF Document Importer (FPDI alternative) by Syntaxic. Supports PDF versions up to 1.4.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "syntaxic/fpdf": "^1.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Syntaxic\\PdfImporter\\": "src/"
+        }
+    }
+}
