@@ -11,8 +11,7 @@ Out of the box, the core package supports standard PDF templates up to version 1
 ## Features
 
 - **Easy PDF Importing**: Seamlessly import pages from existing PDF 1.4 templates.
-- **FPDF Compatibility**: Works directly with `setasign/fpdf`.
-- **Plug-and-Play Extension Hook**: Automatically upgrades the parsing engine if the Premium Parser Add-on is installed, enabling support for modern PDF 1.5+ compression formats.
+- **FPDF Compatibility**: Works directly with `syntaxic/fpdf`.
 
 ---
 
@@ -56,18 +55,6 @@ $pdf->Write(0, 'Hello from Syntaxic PDF Importer!');
 
 $pdf->Output('I', 'output.pdf');
 ```
-
----
-
-## Supporting PDF 1.5+ (Compressed Streams)
-
-Standard PDF templates up to version 1.4 are supported by default. Modern PDF documents (PDF 1.5+) that utilize binary cross-reference streams and compressed object streams require our **Premium Parser Add-on**:
-
-```bash
-composer require syntaxic/pdf-importer-premium
-```
-
-Once installed, the core library automatically detects it and upgrades the parser engine dynamically. No configuration or code changes are required in your application!
 
 ---
 
