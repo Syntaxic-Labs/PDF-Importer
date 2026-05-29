@@ -16,13 +16,13 @@ use Syntaxic\PdfImporter\PdfParser\Type\PdfIndirectObject;
 use Syntaxic\PdfImporter\PdfParser\Type\PdfNull;
 
 /**
- * Class Fpdi
+ * Class Spdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for FPDF.
  */
-class Fpdi extends FpdfTpl
+class Spdi extends FpdfTpl
 {
-    use FpdiTrait;
+    use SpdiTrait;
     use FpdfTrait;
 
     /**

@@ -36,15 +36,15 @@ use Syntaxic\PdfImporter\PdfReader\PdfReaderException;
 use /* This namespace/class is used by the commercial FPDI PDF-Parser add-on. */
     /** @noinspection PhpUndefinedClassInspection */
     /** @noinspection PhpUndefinedNamespaceInspection */
-    Syntaxic\PdfImporterPremium\PdfParser\PdfParser as FpdiPdfParser;
+    Syntaxic\PdfImporterPremium\PdfParser\PdfParser as SpdiPdfParser;
 
 /**
- * The FpdiTrait
+ * The SpdiTrait
  *
- * This trait offers the core functionalities of FPDI. By passing them to a trait we can reuse it with e.g. TCPDF in a
+ * This trait offers the core functionalities of SPDI. By passing them to a trait we can reuse it with e.g. TCPDF in a
  * very easy way.
  */
-trait FpdiTrait
+trait SpdiTrait
 {
     /**
      * The pdf reader instances.
@@ -125,7 +125,7 @@ trait FpdiTrait
      *
      * @param StreamReader $streamReader
      * @param array $parserParams Individual parameters passed to the parser instance.
-     * @return PdfParser|FpdiPdfParser
+     * @return PdfParser|SpdiPdfParser
      */
     protected function getPdfParserInstance(
         StreamReader $streamReader,
@@ -136,9 +136,9 @@ trait FpdiTrait
         // psr-4 (https://www.php-fig.org/psr/psr-4/) says: Autoloader implementations MUST NOT throw
         // exceptions, MUST NOT raise errors of any level, and SHOULD NOT return a value.
         /** @noinspection PhpUndefinedClassInspection */
-        if (\class_exists(FpdiPdfParser::class)) {
+        if (\class_exists(SpdiPdfParser::class)) {
             /** @noinspection PhpUndefinedClassInspection */
-            return new FpdiPdfParser($streamReader, $parserParams);
+            return new SpdiPdfParser($streamReader, $parserParams);
         }
 
         return new PdfParser($streamReader);
@@ -407,7 +407,7 @@ trait FpdiTrait
                 $stream = PdfStream::create($dict, $streamContent);
             }
         // Catch faulty pages and use an empty content stream
-        } catch (FpdiException $e) {
+        } catch (SpdiException $e) {
             $dict->value['Length'] = PdfNumeric::create(0);
             $stream = PdfStream::create($dict, '');
         }

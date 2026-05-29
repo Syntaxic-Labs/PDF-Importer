@@ -11,16 +11,16 @@
 namespace Syntaxic\PdfImporter\Tfpdf;
 
 use Syntaxic\PdfImporter\FpdfTrait;
-use Syntaxic\PdfImporter\FpdiTrait;
+use Syntaxic\PdfImporter\SpdiTrait;
 
 /**
- * Class Fpdi
+ * Class Spdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for tFPDF.
  */
-class Fpdi extends FpdfTpl
+class Spdi extends FpdfTpl
 {
-    use FpdiTrait;
+    use SpdiTrait;
     use FpdfTrait;
 
     /**

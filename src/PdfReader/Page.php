@@ -10,7 +10,7 @@
 
 namespace Syntaxic\PdfImporter\PdfReader;
 
-use Syntaxic\PdfImporter\FpdiException;
+use Syntaxic\PdfImporter\SpdiException;
 use Syntaxic\PdfImporter\GraphicsState;
 use Syntaxic\PdfImporter\Math\Vector;
 use Syntaxic\PdfImporter\PdfParser\Filter\FilterException;
@@ -301,7 +301,7 @@ class Page
         try {
             $dict = $this->getPageDictionary();
             $annotations = PdfType::resolve(PdfDictionary::get($dict, 'Annots'), $this->parser);
-        } catch (FpdiException $e) {
+        } catch (SpdiException $e) {
             return [];
         }
 
@@ -423,7 +423,7 @@ class Page
                     'uri' => $uriValue,
                     'pdfObject' => $annotation
                 ];
-            } catch (FpdiException $e) {
+            } catch (SpdiException $e) {
                 continue;
             }
         }

@@ -10,12 +10,12 @@
 
 namespace Syntaxic\PdfImporter\PdfReader;
 
-use Syntaxic\PdfImporter\FpdiException;
+use Syntaxic\PdfImporter\SpdiException;
 
 /**
  * Exception for the pdf reader class
  */
-class PdfReaderException extends FpdiException
+class PdfReaderException extends SpdiException
 {
     /**
      * @var int

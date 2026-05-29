@@ -13,6 +13,6 @@ namespace Syntaxic\PdfImporter;
 /**
  * Base exception class for the FPDI package.
  */
-class FpdiException extends \Exception
+class SpdiException extends \Exception
 {
 }

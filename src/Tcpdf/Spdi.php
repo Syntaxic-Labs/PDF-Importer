@@ -10,8 +10,8 @@
 
 namespace Syntaxic\PdfImporter\Tcpdf;
 
-use Syntaxic\PdfImporter\FpdiException;
-use Syntaxic\PdfImporter\FpdiTrait;
+use Syntaxic\PdfImporter\SpdiException;
+use Syntaxic\PdfImporter\SpdiTrait;
 use Syntaxic\PdfImporter\PdfParser\CrossReference\CrossReferenceException;
 use Syntaxic\PdfImporter\PdfParser\Filter\AsciiHex;
 use Syntaxic\PdfImporter\PdfParser\PdfParserException;
@@ -28,17 +28,17 @@ use Syntaxic\PdfImporter\PdfParser\Type\PdfType;
 use Syntaxic\PdfImporter\PdfParser\Type\PdfTypeException;
 
 /**
- * Class Fpdi
+ * Class Spdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for TCPDF.
  *
  * @method _encrypt_data(int $n, string $s) string
  */
-class Fpdi extends \TCPDF
+class Spdi extends \TCPDF
 {
-    use FpdiTrait {
-        writePdfType as fpdiWritePdfType;
-        useImportedPage as fpdiUseImportedPage;
+    use SpdiTrait {
+        writePdfType as spdiWritePdfType;
+        useImportedPage as spdiUseImportedPage;
     }
 
     /**
@@ -117,7 +117,7 @@ class Fpdi extends \TCPDF
      */
     public function useImportedPage($pageId, $x = 0, $y = 0, $width = null, $height = null, $adjustPageSize = false)
     {
-        $size = $this->fpdiUseImportedPage($pageId, $x, $y, $width, $height, $adjustPageSize);
+        $size = $this->spdiUseImportedPage($pageId, $x, $y, $width, $height, $adjustPageSize);
         if ($this->inxobj) {
             $importedPage = $this->importedPages[$pageId];
             $this->xobjects[$this->xobjid]['importedPages'][$importedPage['id']] = $pageId;
@@ -244,7 +244,7 @@ class Fpdi extends \TCPDF
     protected function writePdfType(PdfType $value)
     {
         if (!$this->encrypted) {
-            $this->fpdiWritePdfType($value);
+            $this->spdiWritePdfType($value);
             return;
         }
 
@@ -270,7 +270,7 @@ class Fpdi extends \TCPDF
             $this->currentObjectNumber = $this->objectMap[$this->currentReaderId][$value->objectNumber];
         }
 
-        $this->fpdiWritePdfType($value);
+        $this->spdiWritePdfType($value);
     }
 
     /**
@@ -372,7 +372,7 @@ class Fpdi extends \TCPDF
                         break;
                 }
             // let's silence invalid/not supported values
-            } catch (FpdiException $e) {
+            } catch (SpdiException $e) {
                 continue;
             }
         }

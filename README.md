@@ -34,9 +34,9 @@ Here is a quick example of how to import a page from a PDF template:
 
 require_once 'vendor/autoload.php';
 
-use Syntaxic\PdfImporter\Fpdi;
+use Syntaxic\PdfImporter\Spdi;
 
-$pdf = new Fpdi();
+$pdf = new Spdi();
 
 // Load the PDF template
 $pageCount = $pdf->setSourceFile('document_14.pdf');

@@ -11,13 +11,13 @@
 namespace Syntaxic\PdfImporter;
 
 /**
- * Class TcpdfFpdi
+ * Class TcpdfSpdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for TCPDF.
  *
- * @deprecated Class was moved to \Syntaxic\PdfImporter\Tcpdf\Fpdi
+ * @deprecated Class was moved to \Syntaxic\PdfImporter\Tcpdf\Spdi
  */
-class TcpdfFpdi extends \Syntaxic\PdfImporter\Tcpdf\Fpdi
+class TcpdfSpdi extends \Syntaxic\PdfImporter\Tcpdf\Spdi
 {
-    // this class is moved to \Syntaxic\PdfImporter\Tcpdf\Fpdi
+    // this class is moved to \Syntaxic\PdfImporter\Tcpdf\Spdi
 }
